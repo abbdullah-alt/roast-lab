@@ -934,19 +934,851 @@ def get_mock_audit(tone: str = "constructive", html_code: Optional[str] = None, 
         model_used="mock",
     )
 
+def _build_premium_mock_redesign(html_code: Optional[str], palette: dict) -> str:
+    """Flagship Level 4 (Premium) mock redesign — unmistakably richer than Level 3.
+    Features: floating pill navbar + mobile drawer, multi-layer animated aurora mesh,
+    asymmetric Bento grid, mouse-tracking spotlight & 3D-tilt cards, interactive tabs,
+    animated KPI count-up, scroll-triggered blur-to-sharp reveals, bespoke inline SVG
+    hero artwork & sparkline chart, shimmer CTAs, and multi-column footer."""
+    is_light = bool(palette.get("is_light"))
+    bg = palette["bg"]
+    card_bg = palette["card_bg"]
+    text = "#0f172a" if is_light else "#f8fafc"
+    muted = "#475569" if is_light else "#cbd5e1"
+    accent = palette["primary_color"]
+    btn_grad = palette["accent_gradient"]
+    btn_txt = palette.get("btn_text_color", "#ffffff")
+    surface_2 = "rgba(15, 23, 42, 0.04)" if is_light else "rgba(255, 255, 255, 0.04)"
+    border = "rgba(15, 23, 42, 0.12)" if is_light else "rgba(255, 255, 255, 0.12)"
+    nav_bg = "rgba(255, 255, 255, 0.78)" if is_light else "rgba(10, 14, 26, 0.72)"
+    grid_line = "rgba(15, 23, 42, 0.05)" if is_light else "rgba(255, 255, 255, 0.045)"
+    input_bg = "#ffffff" if is_light else "rgba(15, 23, 42, 0.72)"
+
+    lower = (html_code or "").lower()
+    if any(k in lower for k in ("navbar", "nav ", "patient", "health", "vital", "clinic", "dashboard")):
+        brand = "VitalPulse OS"
+        eyebrow = "L4 · PREMIUM EDITION · CLINICAL SUITE"
+        headline = "Clinical clarity at 60fps across every screen."
+        sub = "Re-architected from an overflowing navigation bar into a flagship, WCAG AAA responsive experience with live telemetry, drawer navigation, and tactile micro-interactions."
+        cta_primary = "Launch Live Workspace"
+        cta_secondary = "View Architecture"
+        nav_links = [("Overview", "#overview"), ("Telemetry", "#showcase"), ("Security", "#bento")]
+        form_title = "Quick Patient Check-In"
+        f1_label, f1_ph = "Full Name", "Dr. Maya Lin"
+        f2_label, f2_ph = "Department ID", "CARDIO-204"
+        f3_label, f3_ph = "Priority Email", "maya.lin@hospital.org"
+        submit_lbl = "Confirm Priority Slot →"
+        kpis = [("99.98", "%", "Platform Uptime"), ("7.8", ":1", "WCAG Contrast"), ("390", "px", "Mobile Zero-Overflow"), ("42", "ms", "Nav Response")]
+        tab1 = ("Live Vitals", "Real-time cardiac & SpO2 streams synced into accessible high-contrast cards with zero horizontal scrolling on phones.", "All 14 monitors reporting nominal.")
+        tab2 = ("Drawer Nav", "Keyboard-accessible mobile drawer with focus trap, ARIA states, and smooth spring transitions across breakpoints.", "WCAG 2.2 AA/AAA keyboard pass.")
+        tab3 = ("Audit Log", "Every change stamped with role-based permissions, encrypted transit, and exportable compliance reports.", "SOC 2 Type II ready pipeline.")
+        bento_a = ("Responsive Breakpoints", "Fluid grid automatically collapses 4→2→1 columns with touch-safe 48px targets.")
+        bento_b = ("Zero Layout Shift", "Reserved aspect ratios and tabular numerals eliminate jumping metrics on load.")
+        bento_c = ("Accessible Contrast", "Engineered foreground/surface pairing keeps every caption effortlessly legible.")
+    elif any(k in lower for k in ("saas", "pricing", "landing", "enterprise", "nexus", "cloud", "fintech", "startup", "revenue")):
+        brand = "NexusFlow"
+        eyebrow = "L4 · PREMIUM EDITION · FLAGSHIP LAUNCH"
+        headline = "Turn fragmented revenue into live momentum."
+        sub = "A flagship, award-caliber product landing page with animated aurora depth, interactive Bento storytelling, live metric count-ups, and effortless conversion flow."
+        cta_primary = "Start Free Trial"
+        cta_secondary = "Book Flagship Demo"
+        nav_links = [("Platform", "#showcase"), ("Capabilities", "#bento"), ("Access", "#action")]
+        form_title = "Request Private Sandbox"
+        f1_label, f1_ph = "Work Email", "alex@company.com"
+        f2_label, f2_ph = "Company Size", "50–250 employees"
+        f3_label, f3_ph = "Primary Goal", "Unified Analytics"
+        submit_lbl = "Unlock Instant Sandbox →"
+        kpis = [("3.4", "x", "Conversion Lift"), ("98", "/100", "UX Health Score"), ("12", "ms", "Edge TTFB"), ("140", "+", "Global Teams")]
+        tab1 = ("Forecasting", "Live cohort modeling with crisp inline SVG sparklines, confidence intervals, and instant scenario toggles.", "+38% forecast accuracy in 30 days.")
+        tab2 = ("Automation", "Event-driven billing & Slack workflows replace brittle spreadsheets with auditable one-click rules.", "Saves 14 hrs/week per ops team.")
+        tab3 = ("Governance", "Fine-grained RBAC, SSO, and immutable activity trails built straight into every workspace tier.", "Zero-trust session isolation.")
+        bento_a = ("Interactive Bento Grid", "Spotlight cards react to cursor position with subtle 3D perspective depth.")
+        bento_b = ("Motion Choreography", "Scroll-triggered blur-to-sharp reveals honor prefers-reduced-motion automatically.")
+        bento_c = ("Inline SVG Craft", "Crisp vector charts & geometric emblems render razor-sharp on Retina displays.")
+    else:
+        brand = "CampusOne"
+        eyebrow = "L4 · PREMIUM EDITION · FLAGSHIP PORTAL"
+        headline = "Next-generation student enrollment, rebuilt."
+        sub = "Transformed from a legacy 2008 HTML form into an award-level digital campus experience — featuring animated aurora depth, Bento insights, interactive tabs, and effortless sign-up."
+        cta_primary = "Begin Enrollment"
+        cta_secondary = "Explore Tracks"
+        nav_links = [("Overview", "#showcase"), ("Highlights", "#bento"), ("Enroll", "#action")]
+        form_title = "Express Student Registration"
+        f1_label, f1_ph = "Full Name", "Ayesha Khan"
+        f2_label, f2_ph = "Roll Number", "F2025CS013"
+        f3_label, f3_ph = "University Email", "student@university.edu"
+        submit_lbl = "Complete Priority Enrollment →"
+        kpis = [("96", "/100", "UX Health Score"), ("8.4", ":1", "Contrast Ratio"), ("3400", "+", "Active Students"), ("100", "%", "Mobile Ready")]
+        tab1 = ("Course Planner", "Smart prerequisite checks, conflict-free timetables, and instant credit-hour summaries in one unified view.", "Zero scheduling clashes detected.")
+        tab2 = ("Financial Aid", "Transparent semester fee breakdowns with deadline alerts and downloadable receipts synced to your account.", "Scholarships auto-matched live.")
+        tab3 = ("Campus Access", "Single sign-on for labs, LMS, library portals, and advisor messaging with verified WCAG AAA readability.", "Protected by role-based auth.")
+        bento_a = ("3D Spotlight Bento", "Every highlight card responds smoothly to pointer movement with crisp border glow.")
+        bento_b = ("Live Enrollment Pulse", "Inline SVG velocity chart visualizes real-time seat availability without heavy libraries.")
+        bento_c = ("Inclusive By Design", "Semantic labels, keyboard focus rings, and 16px mobile inputs stop iOS auto-zoom.")
+
+    kpi_html = "".join(
+        f'''<div class="l4-kpi reveal">
+          <div class="l4-kpi-val"><span class="count-up" data-target="{val}">{val}</span><span class="l4-kpi-suf">{suf}</span></div>
+          <div class="l4-kpi-lbl">{lbl}</div>
+        </div>'''
+        for val, suf, lbl in kpis
+    )
+
+    nav_html = "".join(f'<a href="{href}">{label}</a>' for label, href in nav_links)
+
+    return f"""<!DOCTYPE html>
+<html lang="en" data-bs-theme="{'light' if is_light else 'dark'}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{brand} — Level 4 Premium Edition</title>
+  <style>
+    :root {{
+      --bg: {bg};
+      --card: {card_bg};
+      --surface2: {surface_2};
+      --text: {text};
+      --muted: {muted};
+      --accent: {accent};
+      --grad: {btn_grad};
+      --btn-txt: {btn_txt};
+      --border: {border};
+      --nav-bg: {nav_bg};
+      --grid-line: {grid_line};
+      --input-bg: {input_bg};
+    }}
+    * {{ box-sizing: border-box; }}
+    html {{ scroll-behavior: smooth; }}
+    body {{
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      line-height: 1.55;
+    }}
+    /* Multi-layer Animated Aurora Mesh + Architectural Grid */
+    .aurora-bg {{
+      position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+      background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }}
+    .orb {{
+      position: absolute; border-radius: 999px; filter: blur(90px); opacity: {'0.26' if is_light else '0.32'};
+      animation: drift 16s ease-in-out infinite alternate;
+    }}
+    .orb-1 {{ width: 520px; height: 520px; top: -140px; left: -120px; background: var(--accent); }}
+    .orb-2 {{ width: 460px; height: 460px; bottom: -160px; right: -100px; background: #6366f1; animation-delay: -5s; }}
+    .orb-3 {{ width: 320px; height: 320px; top: 38%; left: 46%; background: #ec4899; opacity: {'0.14' if is_light else '0.18'}; animation-delay: -9s; }}
+    @keyframes drift {{
+      0% {{ transform: translate3d(0, 0, 0) scale(1); }}
+      100% {{ transform: translate3d(42px, -30px, 0) scale(1.12); }}
+    }}
+    .page {{ position: relative; z-index: 1; max-width: 1160px; margin: 0 auto; padding: 20px 24px 64px; }}
+
+    /* Floating Frosted Pill Navbar */
+    .pill-nav {{
+      position: sticky; top: 14px; z-index: 50;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 10px 14px 10px 18px;
+      background: var(--nav-bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 20px 50px -24px rgba(0, 0, 0, 0.55);
+    }}
+    .brand {{ display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -0.02em; color: var(--text); text-decoration: none; }}
+    .nav-links {{ display: flex; gap: 6px; }}
+    .nav-links a {{
+      color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 600;
+      padding: 7px 14px; border-radius: 999px; transition: color .2s, background .2s;
+    }}
+    .nav-links a:hover {{ color: var(--text); background: var(--surface2); }}
+    .menu-btn {{
+      display: none; background: var(--surface2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }}
+    .mobile-drawer {{
+      display: none; margin-top: 10px; padding: 12px; border-radius: 20px;
+      background: var(--nav-bg); border: 1px solid var(--border); backdrop-filter: blur(18px);
+    }}
+    .mobile-drawer.open {{ display: flex; flex-direction: column; gap: 6px; }}
+    .mobile-drawer a {{ color: var(--text); text-decoration: none; padding: 10px 14px; border-radius: 12px; font-weight: 600; }}
+    .mobile-drawer a:hover {{ background: var(--surface2); }}
+
+    /* Signature Shimmer Button */
+    .btn-shimmer {{
+      position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--grad); color: var(--btn-txt); border: none; border-radius: 999px;
+      padding: 12px 24px; font-weight: 700; font-size: 14px; cursor: pointer; text-decoration: none;
+      box-shadow: 0 12px 32px -12px var(--accent);
+      transition: transform .18s ease, box-shadow .18s ease;
+    }}
+    .btn-shimmer::after {{
+      content: ""; position: absolute; inset: 0;
+      background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,0.42) 50%, transparent 75%);
+      transform: translateX(-120%); transition: transform .65s ease;
+    }}
+    .btn-shimmer:hover {{ transform: translateY(-2px); }}
+    .btn-shimmer:hover::after {{ transform: translateX(120%); }}
+    .btn-shimmer:active {{ transform: scale(0.97); }}
+    .btn-ghost {{
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--surface2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 999px; padding: 12px 22px; font-weight: 600; font-size: 14px;
+      text-decoration: none; transition: border-color .2s, transform .18s;
+    }}
+    .btn-ghost:hover {{ border-color: var(--accent); transform: translateY(-2px); }}
+
+    /* Hero + Badge */
+    .hero {{
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center;
+      padding: 64px 0 36px;
+    }}
+    .l4-badge {{
+      display: inline-flex; align-items: center; gap: 9px;
+      padding: 6px 14px; border-radius: 999px; font-size: 11px; font-weight: 800; letter-spacing: 0.08em;
+      background: var(--surface2); color: var(--accent); border: 1px solid var(--accent);
+      box-shadow: 0 0 24px -8px var(--accent);
+    }}
+    .pulse-dot {{
+      width: 8px; height: 8px; border-radius: 999px; background: var(--accent);
+      box-shadow: 0 0 0 0 var(--accent); animation: pulse 2s infinite;
+    }}
+    @keyframes pulse {{
+      0% {{ box-shadow: 0 0 0 0 var(--accent); opacity: 1; }}
+      70% {{ box-shadow: 0 0 0 10px transparent; opacity: 0.7; }}
+      100% {{ box-shadow: 0 0 0 0 transparent; opacity: 1; }}
+    }}
+    h1 {{
+      font-size: clamp(34px, 5.2vw, 58px); line-height: 1.05; letter-spacing: -0.035em;
+      margin: 20px 0 18px; font-weight: 850;
+    }}
+    .hero-sub {{ font-size: clamp(15px, 1.8vw, 18px); color: var(--muted); max-width: 560px; margin: 0 0 28px; }}
+    .hero-actions {{ display: flex; flex-wrap: wrap; gap: 12px; }}
+
+    /* Spotlight 3D-Tilt Glass Cards */
+    .tilt-card {{
+      position: relative; overflow: hidden;
+      background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 26px;
+      backdrop-filter: blur(16px);
+      transition: transform .16s ease-out, border-color .2s ease;
+      transform-style: preserve-3d;
+    }}
+    .tilt-card::before {{
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s;
+      background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 26%, transparent), transparent 60%);
+    }}
+    .tilt-card:hover {{ border-color: var(--accent); }}
+    .tilt-card:hover::before {{ opacity: 1; }}
+    .tilt-card > * {{ position: relative; z-index: 1; }}
+
+    /* Hero Form Card */
+    .form-title {{ font-size: 20px; font-weight: 800; margin: 0 0 4px; letter-spacing: -0.02em; }}
+    .form-sub {{ font-size: 13px; color: var(--muted); margin: 0 0 18px; }}
+    .field {{ margin-bottom: 14px; }}
+    .field label {{ display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; }}
+    .field input {{
+      width: 100%; padding: 11px 14px; border-radius: 12px; font-size: 16px;
+      background: var(--input-bg); color: var(--text); border: 1px solid var(--border);
+      outline: none; transition: border-color .2s, box-shadow .2s;
+    }}
+    .field input:focus {{ border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 24%, transparent); }}
+    .form-toast {{
+      display: none; margin-top: 12px; padding: 10px 12px; border-radius: 12px; font-size: 13px; font-weight: 600;
+      background: var(--surface2); border: 1px solid var(--accent); color: var(--accent);
+    }}
+    .form-toast.show {{ display: block; }}
+
+    /* KPI Strip */
+    .kpi-grid {{
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 28px 0 42px;
+    }}
+    .l4-kpi {{
+      padding: 20px 22px; border-radius: 20px; background: var(--card); border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }}
+    .l4-kpi-val {{ font-size: clamp(26px, 3vw, 36px); font-weight: 850; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; color: var(--text); }}
+    .l4-kpi-suf {{ color: var(--accent); font-size: 0.72em; margin-left: 2px; }}
+    .l4-kpi-lbl {{ font-size: 12.5px; color: var(--muted); font-weight: 600; margin-top: 2px; }}
+
+    /* Asymmetric Bento Grid */
+    .bento {{
+      display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; margin-bottom: 42px;
+    }}
+    .span-7 {{ grid-column: span 7; }}
+    .span-5 {{ grid-column: span 5; }}
+    .span-4 {{ grid-column: span 4; }}
+    .bento h3 {{ margin: 14px 0 8px; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }}
+    .bento p {{ margin: 0; font-size: 14px; color: var(--muted); }}
+    .icon-chip {{
+      width: 40px; height: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;
+      background: var(--surface2); border: 1px solid var(--border); color: var(--accent);
+    }}
+
+    /* Interactive Showcase Tabs */
+    .tab-bar {{
+      display: inline-flex; gap: 6px; padding: 5px; border-radius: 999px;
+      background: var(--surface2); border: 1px solid var(--border); margin-bottom: 18px; flex-wrap: wrap;
+    }}
+    .tab-btn {{
+      border: none; background: transparent; color: var(--muted); font-weight: 700; font-size: 13px;
+      padding: 8px 16px; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s;
+    }}
+    .tab-btn.active {{ background: var(--grad); color: var(--btn-txt); }}
+    .tab-panel {{ display: none; }}
+    .tab-panel.active {{ display: block; animation: fadeIn .35s ease; }}
+    .tab-pill {{
+      display: inline-block; margin-top: 12px; padding: 5px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 700; color: var(--accent); background: var(--surface2); border: 1px solid var(--border);
+    }}
+    @keyframes fadeIn {{ from {{ opacity: 0; transform: translateY(8px); }} to {{ opacity: 1; transform: translateY(0); }} }}
+
+    /* Scroll Blur-to-Sharp Reveal */
+    .reveal {{
+      opacity: 0; filter: blur(8px); transform: translateY(22px);
+      transition: opacity .65s cubic-bezier(0.22, 1, 0.36, 1), filter .65s ease, transform .65s cubic-bezier(0.22, 1, 0.36, 1);
+    }}
+    .reveal.in {{ opacity: 1; filter: blur(0); transform: translateY(0); }}
+
+    /* Multi-column Footer */
+    footer {{
+      margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 24px; font-size: 13px; color: var(--muted);
+    }}
+    footer h4 {{ color: var(--text); font-size: 13px; margin: 0 0 10px; font-weight: 700; }}
+    footer a {{ display: block; color: var(--muted); text-decoration: none; margin-bottom: 6px; }}
+    footer a:hover {{ color: var(--accent); }}
+
+    @media (max-width: 960px) {{
+      .hero {{ grid-template-columns: 1fr; padding-top: 40px; }}
+      .kpi-grid {{ grid-template-columns: repeat(2, 1fr); }}
+      .span-7, .span-5, .span-4 {{ grid-column: span 12; }}
+      footer {{ grid-template-columns: 1fr; }}
+    }}
+    @media (max-width: 680px) {{
+      .nav-links, .nav-cta {{ display: none; }}
+      .menu-btn {{ display: inline-flex; }}
+      .page {{ padding: 14px 16px 48px; }}
+      .kpi-grid {{ grid-template-columns: repeat(2, 1fr); gap: 10px; }}
+    }}
+    @media (prefers-reduced-motion: reduce) {{
+      .orb, .pulse-dot {{ animation: none !important; }}
+      .reveal {{ opacity: 1 !important; filter: none !important; transform: none !important; transition: none !important; }}
+      .tilt-card {{ transform: none !important; }}
+    }}
+  </style>
+</head>
+<body>
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="page">
+    <header class="pill-nav">
+      <a class="brand" href="#">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="24" height="24" rx="8" stroke="currentColor" stroke-opacity="0.25" stroke-width="1.5"/>
+          <path d="M8 18L14 7L20 18H8Z" fill="{accent}" fill-opacity="0.9"/>
+          <circle cx="14" cy="14" r="2.2" fill="{bg}"/>
+        </svg>
+        <span>{brand}</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">{nav_html}</nav>
+      <a class="btn-shimmer nav-cta" href="#action" style="padding:9px 18px;font-size:13px;">{cta_primary}</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false">Menu ▾</button>
+    </header>
+    <div class="mobile-drawer" id="mobileDrawer">{nav_html}<a href="#action">{cta_primary}</a></div>
+
+    <section class="hero" id="overview">
+      <div class="reveal in">
+        <span class="l4-badge"><span class="pulse-dot"></span>{eyebrow}</span>
+        <h1>{headline}</h1>
+        <p class="hero-sub">{sub}</p>
+        <div class="hero-actions">
+          <a class="btn-shimmer" href="#action">{cta_primary} →</a>
+          <a class="btn-ghost" href="#showcase">{cta_secondary}</a>
+        </div>
+      </div>
+
+      <div class="tilt-card reveal in" id="action">
+        <h2 class="form-title">{form_title}</h2>
+        <p class="form-sub">Accessible inputs, WCAG AAA contrast & live feedback.</p>
+        <form id="l4Form">
+          <div class="field"><label for="f1">{f1_label}</label><input id="f1" type="text" placeholder="{f1_ph}" required /></div>
+          <div class="field"><label for="f2">{f2_label}</label><input id="f2" type="text" placeholder="{f2_ph}" required /></div>
+          <div class="field"><label for="f3">{f3_label}</label><input id="f3" type="email" placeholder="{f3_ph}" required /></div>
+          <button class="btn-shimmer" type="submit" style="width:100%;margin-top:6px;">{submit_lbl}</button>
+          <div class="form-toast" id="formToast">✓ Submitted successfully — preview interaction verified.</div>
+        </form>
+      </div>
+    </section>
+
+    <section class="kpi-grid">{kpi_html}</section>
+
+    <section class="bento" id="showcase">
+      <div class="tilt-card span-7 reveal">
+        <div class="tab-bar" role="tablist">
+          <button class="tab-btn active" type="button" data-tab="t1">{tab1[0]}</button>
+          <button class="tab-btn" type="button" data-tab="t2">{tab2[0]}</button>
+          <button class="tab-btn" type="button" data-tab="t3">{tab3[0]}</button>
+        </div>
+        <div class="tab-panel active" id="t1">
+          <h3>{tab1[0]}</h3>
+          <p>{tab1[1]}</p>
+          <span class="tab-pill">● {tab1[2]}</span>
+        </div>
+        <div class="tab-panel" id="t2">
+          <h3>{tab2[0]}</h3>
+          <p>{tab2[1]}</p>
+          <span class="tab-pill">● {tab2[2]}</span>
+        </div>
+        <div class="tab-panel" id="t3">
+          <h3>{tab3[0]}</h3>
+          <p>{tab3[1]}</p>
+          <span class="tab-pill">● {tab3[2]}</span>
+        </div>
+      </div>
+
+      <div class="tilt-card span-5 reveal">
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <span style="font-size:12px;font-weight:800;letter-spacing:0.06em;color:var(--accent);">LIVE UX VELOCITY</span>
+          <span style="font-size:12px;color:var(--muted);font-weight:600;">38 → 98</span>
+        </div>
+        <svg viewBox="0 0 360 140" width="100%" height="140" style="margin-top:10px;display:block;" aria-label="UX score improvement sparkline">
+          <defs>
+            <linearGradient id="l4Spark" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="{accent}" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="{accent}" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <line x1="0" y1="30" x2="360" y2="30" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4"/>
+          <line x1="0" y1="75" x2="360" y2="75" stroke="currentColor" stroke-opacity="0.08" stroke-dasharray="4 4"/>
+          <line x1="0" y1="120" x2="360" y2="120" stroke="currentColor" stroke-opacity="0.12"/>
+          <path d="M8,118 C65,112 95,88 150,74 C210,58 255,34 352,18 L352,126 L8,126 Z" fill="url(#l4Spark)"/>
+          <path d="M8,118 C65,112 95,88 150,74 C210,58 255,34 352,18" fill="none" stroke="{accent}" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="8" cy="118" r="4.5" fill="{accent}"/>
+          <circle cx="150" cy="74" r="4.5" fill="{accent}"/>
+          <circle cx="352" cy="18" r="6" fill="{accent}"/>
+        </svg>
+        <p style="font-size:12.5px;color:var(--muted);margin:8px 0 0;">Inline vector trend generated zero-dependency for instant Retina sharpness.</p>
+      </div>
+    </section>
+
+    <section class="bento" id="bento">
+      <div class="tilt-card span-4 reveal">
+        <span class="icon-chip">◈</span>
+        <h3>{bento_a[0]}</h3>
+        <p>{bento_a[1]}</p>
+      </div>
+      <div class="tilt-card span-4 reveal">
+        <span class="icon-chip">✦</span>
+        <h3>{bento_b[0]}</h3>
+        <p>{bento_b[1]}</p>
+      </div>
+      <div class="tilt-card span-4 reveal">
+        <span class="icon-chip">◉</span>
+        <h3>{bento_c[0]}</h3>
+        <p>{bento_c[1]}</p>
+      </div>
+    </section>
+
+    <footer>
+      <div>
+        <strong style="color:var(--text);font-size:15px;">{brand}</strong>
+        <p style="margin:8px 0 0;max-width:340px;">Generated by ROAST//LAB Level 4 Premium Edition — WCAG AAA contrast, motion choreography, and responsive Bento architecture.</p>
+      </div>
+      <div>
+        <h4>Experience</h4>
+        <a href="#overview">Overview</a>
+        <a href="#showcase">Interactive Tabs</a>
+        <a href="#bento">Capabilities</a>
+      </div>
+      <div>
+        <h4>Standards</h4>
+        <a href="#action">WCAG 2.2 AAA</a>
+        <a href="#showcase">Reduced Motion</a>
+        <a href="#bento">Zero Overflow</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Mobile drawer toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const drawer = document.getElementById('mobileDrawer');
+    if (menuBtn && drawer) {{
+      menuBtn.addEventListener('click', () => {{
+        const open = drawer.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(open));
+      }});
+    }}
+    // Interactive tabs
+    document.querySelectorAll('.tab-btn').forEach(btn => {{
+      btn.addEventListener('click', () => {{
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        const panel = document.getElementById(btn.dataset.tab);
+        if (panel) panel.classList.add('active');
+      }});
+    }});
+    // Cursor-tracking spotlight + subtle 3D tilt
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduceMotion) {{
+      document.querySelectorAll('.tilt-card').forEach(card => {{
+        card.addEventListener('mousemove', e => {{
+          const r = card.getBoundingClientRect();
+          const x = e.clientX - r.left, y = e.clientY - r.top;
+          card.style.setProperty('--mx', x + 'px');
+          card.style.setProperty('--my', y + 'px');
+          const rx = ((y / r.height) - 0.5) * -4.5;
+          const ry = ((x / r.width) - 0.5) * 4.5;
+          card.style.transform = `perspective(900px) rotateX(${{rx}}deg) rotateY(${{ry}}deg)`;
+        }});
+        card.addEventListener('mouseleave', () => {{ card.style.transform = ''; }});
+      }});
+    }}
+    // Scroll-triggered blur-to-sharp reveals
+    const io = new IntersectionObserver(entries => {{
+      entries.forEach(en => {{ if (en.isIntersecting) en.target.classList.add('in'); }});
+    }}, {{ threshold: 0.12 }});
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    // KPI Count-Up
+    document.querySelectorAll('.count-up').forEach(el => {{
+      const target = parseFloat(el.dataset.target || '0');
+      const isDec = String(el.dataset.target || '').includes('.');
+      if (reduceMotion || isNaN(target)) return;
+      const start = performance.now(), dur = 1100;
+      const tick = now => {{
+        const p = Math.min((now - start) / dur, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = isDec ? (target * eased).toFixed(1) : Math.round(target * eased).toString();
+        if (p < 1) requestAnimationFrame(tick);
+      }};
+      requestAnimationFrame(tick);
+    }});
+    // Demo form feedback
+    const form = document.getElementById('l4Form');
+    const toast = document.getElementById('formToast');
+    if (form && toast) {{
+      form.addEventListener('submit', e => {{
+        e.preventDefault();
+        toast.classList.add('show');
+      }});
+    }}
+  </script>
+</body>
+</html>"""
+
+
+def _build_level_mock_redesign(html_code: Optional[str], palette: dict, level: str) -> Optional[str]:
+    """Produce dramatically distinct mock outputs for Level 1 (polish), Level 2 (balanced),
+    and Level 4 (premium). Level 3 (complete) returns None to use the full L3 generators."""
+    if level == "premium":
+        return _build_premium_mock_redesign(html_code, palette)
+    if not html_code or level == "complete":
+        return None
+
+    is_light = bool(palette.get("is_light"))
+    bg = palette["bg"]
+    card_bg = palette["card_bg"]
+    card_border = palette["card_border"]
+    text = "#0f172a" if is_light else "#f8fafc"
+    muted = "#475569" if is_light else "#94a3b8"
+    accent = palette["primary_color"]
+    btn_grad = palette["accent_gradient"]
+    btn_txt = palette.get("btn_text_color", "#ffffff")
+    input_bg = "#ffffff" if is_light else "rgba(15, 23, 42, 0.75)"
+    border_subtle = "rgba(15, 23, 42, 0.14)" if is_light else "rgba(255, 255, 255, 0.12)"
+
+    body_match = re.search(r"<body[^>]*>([\s\S]*?)</body>", html_code, flags=re.IGNORECASE)
+    raw_body = body_match.group(1) if body_match else html_code
+    lower = html_code.lower()
+
+    # -------------------------------------------------------------------------
+    # LEVEL 1: COLOR & UI ONLY — Keeps the EXACT original layout & exact words!
+    # -------------------------------------------------------------------------
+    if level == "polish":
+        return f"""<!DOCTYPE html>
+<html lang="en" data-bs-theme="{'light' if is_light else 'dark'}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Level 1 · Color & UI Polish</title>
+  <style>
+    * {{ box-sizing: border-box; }}
+    body {{
+      margin: 0;
+      min-height: 100vh;
+      background: {bg};
+      color: {text};
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      padding: 28px 20px;
+    }}
+    .l1-note {{
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: {accent};
+      border: 1px solid {accent};
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 18px;
+    }}
+    .box, .hero, .nav, .content, .col {{
+      background: {card_bg} !important;
+      color: {text} !important;
+      border: 1px solid {border_subtle} !important;
+      border-radius: 8px;
+      padding: 18px 20px;
+      max-width: 520px;
+      margin-bottom: 14px;
+      float: none !important;
+      width: auto !important;
+      white-space: normal !important;
+    }}
+    h1, h2, h3 {{
+      color: {text} !important;
+      text-decoration: none !important;
+      font-size: 20px !important;
+      margin: 8px 0 10px !important;
+    }}
+    label {{
+      color: {text} !important;
+      font-size: 13px !important;
+      font-weight: 600 !important;
+      display: inline-block;
+      min-width: 100px;
+    }}
+    p, font {{
+      color: {muted} !important;
+      font-size: 13px !important;
+    }}
+    input[type="text"], input[type="email"], input[type="password"] {{
+      width: 240px !important;
+      max-width: 100%;
+      padding: 7px 10px !important;
+      margin: 4px 0 !important;
+      border-radius: 6px;
+      border: 1px solid {border_subtle} !important;
+      background: {input_bg} !important;
+      color: {text} !important;
+    }}
+    button, .btn {{
+      background: {btn_grad} !important;
+      color: {btn_txt} !important;
+      border: none !important;
+      border-radius: 6px;
+      padding: 9px 16px !important;
+      font-size: 13px !important;
+      font-weight: 700 !important;
+      cursor: pointer;
+    }}
+    a {{ color: {accent} !important; margin-right: 14px; font-size: 13px; text-decoration: none; }}
+    marquee {{
+      background: rgba(148, 163, 184, 0.12);
+      color: {accent} !important;
+      padding: 6px 10px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }}
+  </style>
+</head>
+<body>
+  <div class="l1-note">L1 · Color &amp; UI Only — Same Layout, Same Copy</div>
+  {raw_body}
+</body>
+</html>"""
+
+    # -------------------------------------------------------------------------
+    # LEVEL 2: UI + CONTENT REFRESH — Modernized cards, 2-col grid, fresh copy!
+    # -------------------------------------------------------------------------
+    is_landing = any(k in lower for k in ["clearpay", "landing", "settlements", "cloud", "hero"])
+    is_nav = "nav" in lower and ("carepulse" in lower or "appointments" in lower or "products" in lower)
+
+    if is_landing:
+        inner_html = f"""
+        <div class="row g-4 align-items-center">
+          <div class="col-12 col-md-7">
+            <span class="l2-chip">Updated Copy · Level 2</span>
+            <h1 class="display-6 fw-bold mt-3 mb-2">Fast, Clear Team Payouts</h1>
+            <p class="l2-muted mb-4">Move money across borders in seconds with upfront fees, real-time tracking, and cleaner audit-ready statements.</p>
+            <div class="d-flex flex-wrap gap-2">
+              <button class="btn-l2">Get Started Free</button>
+              <button class="btn-l2-ghost">See Live Rates</button>
+            </div>
+          </div>
+          <div class="col-12 col-md-5">
+            <div class="l2-stat-box">
+              <div class="l2-stat">99.9%</div>
+              <div class="l2-muted small">Settlement uptime across 40+ currencies</div>
+              <hr style="border-color:{border_subtle}" />
+              <div class="l2-stat">0.4s</div>
+              <div class="l2-muted small">Average payout confirmation time</div>
+            </div>
+          </div>
+        </div>"""
+    elif is_nav:
+        inner_html = f"""
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 pb-3 mb-4" style="border-bottom:1px solid {border_subtle}">
+          <strong class="fs-5" style="color:{text}">CarePulse <span style="color:{accent}">Health</span></strong>
+          <div class="d-flex flex-wrap gap-3 small">
+            <a href="#" style="color:{text};text-decoration:none">Appointments</a>
+            <a href="#" style="color:{muted};text-decoration:none">Lab Reports</a>
+            <a href="#" style="color:{muted};text-decoration:none">Prescriptions</a>
+            <a href="#" style="color:{muted};text-decoration:none">Support</a>
+          </div>
+          <button class="btn-l2" style="padding:7px 16px;font-size:12px">Book Visit</button>
+        </div>
+        <div class="row g-3">
+          <div class="col-12 col-md-6"><div class="l2-stat-box"><h5 class="fw-bold mb-1">Next Appointment</h5><p class="l2-muted small mb-0">Dr. Sana Malik · Tomorrow at 10:30 AM</p></div></div>
+          <div class="col-12 col-md-6"><div class="l2-stat-box"><h5 class="fw-bold mb-1">Latest Lab Result</h5><p class="l2-muted small mb-0">Blood Panel Ready · All values normal</p></div></div>
+        </div>"""
+    else:
+        inner_html = f"""
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <div>
+            <span class="l2-chip">Fall Term · Open Now</span>
+            <h2 class="fw-bold mt-2 mb-1">Course Enrollment</h2>
+            <p class="l2-muted small mb-0">Reserve your classes in under 60 seconds.</p>
+          </div>
+        </div>
+        <form class="row g-3">
+          <div class="col-12 col-sm-6">
+            <label class="form-label small fw-semibold">Full Name</label>
+            <input class="l2-input" type="text" placeholder="e.g. Ayesha Khan" />
+          </div>
+          <div class="col-12 col-sm-6">
+            <label class="form-label small fw-semibold">Student Roll No</label>
+            <input class="l2-input" type="text" placeholder="F2025CS013" />
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-semibold">University Email</label>
+            <input class="l2-input" type="email" placeholder="name@university.edu" />
+          </div>
+          <div class="col-12">
+            <label class="form-label small fw-semibold">Portal Password</label>
+            <input class="l2-input" type="password" placeholder="Create a secure PIN" />
+          </div>
+          <div class="col-12 d-flex flex-wrap align-items-center justify-content-between gap-2 pt-2">
+            <label class="small l2-muted mb-0"><input type="checkbox" checked class="me-2" />Send me deadline reminders</label>
+            <button type="button" class="btn-l2">Complete Enrollment →</button>
+          </div>
+        </form>"""
+
+    return f"""<!DOCTYPE html>
+<html lang="en" data-bs-theme="{'light' if is_light else 'dark'}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Level 2 · UI + Content Refresh</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {{
+      margin: 0;
+      min-height: 100vh;
+      background: {bg};
+      color: {text};
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 16px;
+    }}
+    .l2-card {{
+      width: 100%;
+      max-width: 720px;
+      background: {card_bg};
+      border: {card_border};
+      border-radius: 18px;
+      padding: 32px;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.28);
+    }}
+    .l2-chip {{
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(148, 163, 184, 0.14);
+      color: {accent};
+      border: 1px solid {accent};
+    }}
+    .l2-muted {{ color: {muted}; }}
+    .l2-input {{
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: {input_bg};
+      border: 1px solid {border_subtle};
+      color: {text};
+    }}
+    .l2-stat-box {{
+      padding: 20px;
+      border-radius: 14px;
+      border: 1px solid {border_subtle};
+      background: rgba(148, 163, 184, 0.08);
+    }}
+    .l2-stat {{ font-size: 30px; font-weight: 800; color: {accent}; line-height: 1.1; }}
+    .btn-l2 {{
+      background: {btn_grad};
+      color: {btn_txt};
+      border: none;
+      border-radius: 10px;
+      padding: 11px 22px;
+      font-weight: 700;
+      cursor: pointer;
+    }}
+    .btn-l2-ghost {{
+      background: transparent;
+      color: {text};
+      border: 1px solid {border_subtle};
+      border-radius: 10px;
+      padding: 11px 20px;
+      font-weight: 600;
+      cursor: pointer;
+    }}
+  </style>
+</head>
+<body>
+  <div class="l2-card">
+    {inner_html}
+  </div>
+</body>
+</html>"""
+
+
 def analyze_ui(
     html_code: Optional[str] = None,
     image_bytes: Optional[bytes] = None,
     mime_type: Optional[str] = None,
     tone: str = "constructive",
-    theme: str = "midnight_slate"
+    theme: str = "midnight_slate",
+    improvement_level: str = "complete"
 ) -> UIAuditResponse:
     use_mock = os.getenv("MOCK_AI", "true").lower() == "true"
     api_key = os.getenv("GEMINI_API_KEY", "")
+    level = (improvement_level or "complete").strip().lower()
+    if level not in {"polish", "balanced", "complete", "premium"}:
+        level = "complete"
 
     if use_mock or not api_key or api_key == "your_api_key_here":
-        time.sleep(0.6)
-        return get_mock_audit(tone, html_code, theme)
+        time.sleep(0.5)
+        res = get_mock_audit(tone, html_code, theme)
+        level_html = _build_level_mock_redesign(html_code, get_theme_palette(theme), level)
+        if level_html:
+            res.redesigned_html = enforce_theme_contrast(level_html, get_theme_palette(theme))
+        return res
 
     try:
         from google.genai import types
@@ -954,9 +1786,13 @@ def analyze_ui(
         palette = get_theme_palette(theme)
 
         tone_instruction = (
-            "Directly roast the person who built this UI with savage, funny 2018-to-present internet memes "
-            "(such as 'emotional damage', 'brother ewww', 'who let bro cook', 'caught in 4K', 'skill issue', "
-            "'ain't no way', 'ratio'd by WCAG', 'NPC layout', 'absolute cinema of pain'), while still giving accurate, concrete fixes in the 'fix' field."
+            "Deliver a RUTHLESS, razor-sharp, deadpan-savage roast strictly mocking the UI/UX design mistakes "
+            "(never target race, gender, religion, or any protected group). Write like a sleep-deprived Principal Designer "
+            "who just lost all hope in humanity looking at this HTML. Use biting dark-dry humor, brutal metaphors "
+            "(e.g., 'crime scene in 1080p', 'looks like a ransom note rendered in IE6', 'retinas just filed a restraining order', "
+            "'accessibility lawsuit speedrun', 'visual equivalent of stepping on a Lego in the dark', 'this contrast ratio is a war crime', "
+            "'even your CSS is begging to be deleted'), plus sharp internet slang ('who let bro cook', 'caught in 4K', 'emotional damage'). "
+            "Make EVERY roast specific to the exact element/CSS property you are critiquing, while still keeping the 'fix' field accurate, technical, and immediately usable."
             if tone.lower() == "brutal" else
             "Provide a strictly professional, straight-upfront, no-joke Principal UX & WCAG Engineering critique. "
             "Do NOT use humor, sarcasm, memes, or casual slang—state the exact technical flaw and measurable UX impact directly."
@@ -980,9 +1816,67 @@ Source code with line numbers:
 {numbered_lines}
 """
 
+        if level == "polish":
+            level_instruction = """
+IMPROVEMENT LEVEL 1 — STRICT COLOR & UI POLISH ONLY (DO NOT REDESIGN LAYOUT OR COPY):
+- ABSOLUTELY FORBIDDEN: changing ANY word, heading, label, or button text. Copy MUST stay 100% verbatim!
+- ABSOLUTELY FORBIDDEN: adding new sections, navbars, footers, badges, icons, stats, subtitles, placeholders, or 2-column grids.
+- Keep the EXACT SAME HTML structure and single-column element order as the original input.
+- ONLY replace the CSS inside <style> to fix color contrast (WCAG AAA), switch to a clean system font, improve spacing/padding/borders, and soften corners.
+- Include a tiny unobtrusive top-left pill saying: "L1 · Style & Color Only".
+"""
+        elif level == "balanced":
+            level_instruction = """
+IMPROVEMENT LEVEL 2 — UI CARD + SOME CONTENT REFRESH (MODERATE UPGRADE):
+- Upgrade the layout into ONE clean, centered Bootstrap 5 card (max-width: 640px) — do NOT add a full navbar, hero banner, stats grid, sidebar, or footer.
+- Replace deprecated tags like <marquee> and <font> with modern clean equivalents.
+- IMPROVE ~50% of the copy: sharpen the heading, add ONE short helper subtitle, rewrite awkward labels/checkbox text, add realistic placeholders, and make the CTA button text clear and modern.
+- Group paired fields into a clean 2-column Bootstrap row (`col-12 col-sm-6`).
+- Include a subtle pill at the top of the card saying: "L2 · UI + Content Refresh".
+"""
+        elif level == "complete":
+            level_instruction = """
+IMPROVEMENT LEVEL 3 — COMPLETE REBUILD + ANIMATIONS & GRAPHICS (DRAMATIC FULL-PAGE SHOWPIECE):
+- Make this look like a $50,000 modern SaaS web application — NIGHT-AND-DAY different from L1 and L2!
+- MUST include ALL of these architectural sections:
+  1. A sleek **top navigation bar** with brand logo SVG, 3-4 links, and a CTA button.
+  2. A **split-screen / multi-column desktop layout** (left marketing/info column with headline, value-prop bullets, and 2-3 metric/trust cards; right glassmorphic interactive card/form/dashboard).
+  3. **Completely rewritten modern product copy** (compelling headline, benefit descriptions, micro-copy, modern CTAs).
+  4. **REAL CSS ANIMATIONS (`@keyframes`)**:
+     - Smooth staggered entrance animations (`fadeUp` / `slideIn`) on hero text, cards, and form fields.
+     - An **animated floating ambient glow orb** or shifting gradient mesh in the background (`@keyframes floatOrb` / `gradientShift`).
+     - Tactile **hover lift & light-shimmer sweep** transitions on buttons and cards.
+     - A subtle pulsing status dot next to the badge (`@keyframes pulse`).
+  5. **CUSTOM GRAPHICS & VISUALS**:
+     - Include at least 2 crisp **inline SVG graphics** (e.g., an abstract geometric hero/background illustration, brand logo mark, glowing wave divider, or clean UI feature icons).
+     - Layered radial gradients, subtle glassmorphism, crisp accent badges, and a clean minimal **footer**.
+- Respect `prefers-reduced-motion: reduce`.
+- Include a crisp pulsing badge saying: "L3 · Rebuild + Motion".
+"""
+        else:
+            level_instruction = """
+IMPROVEMENT LEVEL 4 — PREMIUM FLAGSHIP EXPERIENCE (DRAMATICALLY BEYOND LEVEL 3 — AWWWARDS / APPLE KEYNOTE LEVEL):
+- CRITICAL: Do NOT return a plain 2-column Level 3 SaaS layout! Level 4 MUST look like a different league of product entirely — unmistakably richer, deeper, and more interactive than Level 3.
+- MUST include ALL of the following flagship elements in one standalone HTML5 document:
+  1. **Floating frosted-glass pill navbar** (`border-radius: 999px`, `backdrop-filter: blur(18px)`) with bespoke inline SVG brand emblem, links, shimmer CTA, and a working mobile drawer toggle.
+  2. **Multi-layer animated aurora mesh background + subtle architectural grid** (3 drifting radial glow orbs with `@keyframes`).
+  3. **Editorial Hero + Glass Action Card + Animated Count-Up KPI Strip** (`data-target` vanilla JS count-up, `tabular-nums`).
+  4. **Asymmetric 12-column Bento Grid** featuring:
+     - An **interactive clickable Tabbed Showcase** (3 working tabs in vanilla `<script>` switching rich content panels with fade animations).
+     - A **bespoke multi-element inline SVG sparkline / velocity chart** with gradient fill & data points.
+     - 3 spotlight feature Bento cards with **mouse-tracking radial glow (`--mx`/`--my`) AND subtle 3D perspective tilt** on hover.
+  5. **Scroll-choreographed blur-to-sharp reveals** (`IntersectionObserver` transitioning `opacity: 0; filter: blur(8px); transform: translateY(22px)` → crisp visible state).
+  6. **Signature shimmer sweep CTAs** (`::after` diagonal light sweep on hover + `:active` scale press).
+  7. **Multi-column flagship footer** with brand summary, Experience links, and Standards links.
+- Respect `prefers-reduced-motion: reduce`.
+- Include a glowing pulsing pill badge saying: "L4 · PREMIUM EDITION".
+"""
+
         system_instruction = f"""
 You are a Principal UI/UX Architect and Web Technologies Expert.
 Evaluate the provided user interface (which may be provided as raw HTML/CSS code or as a visual UI screenshot).
+
+{level_instruction}
 
 Perform a thorough design audit:
 1. Provide an overall score (0 to 100).
@@ -1026,7 +1920,20 @@ Strictly adhere to the output JSON schema.
                 )
             )
 
-        result, model_name = _call_gemini_json(api_key, contents, system_instruction, UIAuditResponse)
+        result, model_name = _call_gemini_json(
+            api_key,
+            contents,
+            system_instruction,
+            UIAuditResponse,
+            temperature=0.82 if level == "premium" else 0.7,
+            prefer_strongest=(level == "premium"),
+        )
+        if level == "premium":
+            if _is_l4_weak(result.redesigned_html):
+                print("Live L4 output was too close to L3; upgrading to flagship L4 architecture.")
+                result.redesigned_html = _build_premium_mock_redesign(html_code, palette)
+            else:
+                result.redesigned_html = _enforce_level4_flagship_polish(result.redesigned_html, palette)
         result.redesigned_html = enforce_theme_contrast(result.redesigned_html, palette)
         result.is_mock = False
         result.model_used = model_name
@@ -1034,7 +1941,11 @@ Strictly adhere to the output JSON schema.
 
     except Exception as e:
         print(f"Live Gemini API call failed: {e}. Falling back to mock audit.")
-        return get_mock_audit(tone, html_code, theme)
+        res = get_mock_audit(tone, html_code, theme)
+        level_html = _build_level_mock_redesign(html_code, get_theme_palette(theme), level)
+        if level_html:
+            res.redesigned_html = enforce_theme_contrast(level_html, get_theme_palette(theme))
+        return res
 
 
 def _clean_schema_dict(d):
@@ -1054,16 +1965,227 @@ def _get_genai_client(api_key: str):
     return _CLIENT_CACHE[api_key]
 
 
-def _get_model_candidates() -> list[str]:
+def _is_l4_weak(html: str) -> bool:
+    """Detect if a live LLM took shortcuts on Level 4 and returned a plain L3-like page."""
+    if not html or len(html) < 6000:
+        return True
+    low = html.lower()
+    checks = [
+        "<nav" in low,
+        "<svg" in low,
+        "<script" in low,
+        "bento" in low or "tab-btn" in low or "role=\"tablist\"" in low or "tablist" in low,
+        "keyframes" in low,
+        "grid" in low,
+    ]
+    return sum(checks) < 4
+
+
+def _enforce_level4_flagship_polish(html: str, palette: dict) -> str:
+    """Deterministically layer flagship Level 4 motion, aurora mesh, 3D tilt,
+    spotlight glow, shimmer CTAs, scroll progress bar, and L4 badge onto ANY
+    live Gemini Level 4 output so it is ALWAYS leagues above Level 3."""
+    if not html:
+        return html
+    if "l4-flagship-fx" in html:
+        return html
+
+    is_light = bool(palette.get("is_light"))
+    accent = palette["primary_color"]
+    grad = palette["accent_gradient"]
+    btn_txt = palette.get("btn_text_color", "#ffffff")
+    grid_line = "rgba(15, 23, 42, 0.045)" if is_light else "rgba(255, 255, 255, 0.04)"
+    orb_op = "0.20" if is_light else "0.28"
+
+    fx_style = f"""<style id="l4-flagship-fx">
+  #l4-scroll-bar {{
+    position: fixed; top: 0; left: 0; height: 3px; width: 0%; z-index: 9999;
+    background: {grad}; box-shadow: 0 0 12px {accent}; transition: width .1s linear;
+  }}
+  #l4-aurora-fx {{
+    position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+    background-image: linear-gradient(to right, {grid_line} 1px, transparent 1px),
+                      linear-gradient(to bottom, {grid_line} 1px, transparent 1px);
+    background-size: 52px 52px;
+  }}
+  #l4-aurora-fx .l4-orb {{
+    position: absolute; border-radius: 999px; filter: blur(95px); opacity: {orb_op};
+    animation: l4Drift 18s ease-in-out infinite alternate;
+  }}
+  #l4-aurora-fx .l4-o1 {{ width: 520px; height: 520px; top: -160px; left: -120px; background: {accent}; }}
+  #l4-aurora-fx .l4-o2 {{ width: 460px; height: 460px; bottom: -160px; right: -120px; background: #6366f1; animation-delay: -6s; }}
+  #l4-aurora-fx .l4-o3 {{ width: 320px; height: 320px; top: 38%; left: 48%; background: #ec4899; opacity: 0.16; animation-delay: -11s; }}
+  @keyframes l4Drift {{
+    0% {{ transform: translate3d(0,0,0) scale(1); }}
+    100% {{ transform: translate3d(44px,-32px,0) scale(1.14); }}
+  }}
+  body > *:not(#l4-aurora-fx):not(#l4-scroll-bar):not(script):not(style) {{ position: relative; z-index: 1; }}
+  #l4-floating-badge {{
+    position: fixed; right: 16px; bottom: 16px; z-index: 9990;
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 7px 14px; border-radius: 999px; font: 800 10.5px/1 system-ui, sans-serif;
+    letter-spacing: 0.08em; color: {accent};
+    background: {'rgba(255,255,255,0.88)' if is_light else 'rgba(10,14,26,0.86)'};
+    border: 1px solid {accent}; backdrop-filter: blur(14px);
+    box-shadow: 0 12px 30px -10px {accent};
+  }}
+  #l4-floating-badge .l4-dot {{
+    width: 7px; height: 7px; border-radius: 999px; background: {accent};
+    box-shadow: 0 0 0 0 {accent}; animation: l4Pulse 2s infinite;
+  }}
+  @keyframes l4Pulse {{
+    0% {{ box-shadow: 0 0 0 0 {accent}; }}
+    70% {{ box-shadow: 0 0 0 9px transparent; }}
+    100% {{ box-shadow: 0 0 0 0 transparent; }}
+  }}
+  .l4-tilt-enhanced {{
+    position: relative; overflow: hidden;
+    transition: transform .16s ease-out, box-shadow .22s ease, border-color .22s ease !important;
+    transform-style: preserve-3d;
+  }}
+  .l4-tilt-enhanced::after {{
+    content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .25s ease;
+    background: radial-gradient(320px circle at var(--l4x, 50%) var(--l4y, 50%), color-mix(in srgb, {accent} 24%, transparent), transparent 62%);
+  }}
+  .l4-tilt-enhanced:hover::after {{ opacity: 1; }}
+  .btn-primary, button[type="submit"], .btn-shimmer {{
+    position: relative; overflow: hidden;
+  }}
+  .btn-primary::after, button[type="submit"]::after, .btn-shimmer::after {{
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,0.4) 50%, transparent 75%);
+    transform: translateX(-125%); transition: transform .65s ease;
+  }}
+  .btn-primary:hover::after, button[type="submit"]:hover::after, .btn-shimmer:hover::after {{
+    transform: translateX(125%);
+  }}
+  .btn-primary:active, button[type="submit"]:active {{ transform: scale(0.97); }}
+  .l4-reveal {{
+    opacity: 0; filter: blur(6px); transform: translateY(18px);
+    transition: opacity .6s cubic-bezier(.22,1,.36,1), filter .6s ease, transform .6s cubic-bezier(.22,1,.36,1);
+  }}
+  .l4-reveal.l4-in {{ opacity: 1; filter: blur(0); transform: translateY(0); }}
+  @media (prefers-reduced-motion: reduce) {{
+    #l4-aurora-fx .l4-orb, #l4-floating-badge .l4-dot {{ animation: none !important; }}
+    .l4-reveal {{ opacity: 1 !important; filter: none !important; transform: none !important; transition: none !important; }}
+    .l4-tilt-enhanced {{ transform: none !important; }}
+  }}
+</style>"""
+
+    fx_body_open = """<div id="l4-scroll-bar" aria-hidden="true"></div>
+<div id="l4-aurora-fx" aria-hidden="true"><div class="l4-orb l4-o1"></div><div class="l4-orb l4-o2"></div><div class="l4-orb l4-o3"></div></div>"""
+
+    fx_badge = "" if "L4 · PREMIUM EDITION" in html else (
+        '<div id="l4-floating-badge"><span class="l4-dot"></span>L4 · PREMIUM EDITION</div>'
+    )
+
+    fx_script = """<script id="l4-flagship-js">
+(function(){
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bar = document.getElementById('l4-scroll-bar');
+  if (bar) {
+    const onScroll = () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = h > 0 ? Math.min(100, (window.scrollY / h) * 100) + '%' : '100%';
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+  const cards = document.querySelectorAll('.card, .tilt-card, .bento-card, [class*="shadow-"], article');
+  if (!reduce) {
+    cards.forEach(c => {
+      if (c.offsetHeight < 40 || c.tagName === 'BODY' || c.tagName === 'MAIN') return;
+      c.classList.add('l4-tilt-enhanced');
+      c.addEventListener('mousemove', e => {
+        const r = c.getBoundingClientRect();
+        const x = e.clientX - r.left, y = e.clientY - r.top;
+        c.style.setProperty('--l4x', x + 'px');
+        c.style.setProperty('--l4y', y + 'px');
+        const rx = ((y / r.height) - 0.5) * -3.5;
+        const ry = ((x / r.width) - 0.5) * 3.5;
+        c.style.transform = 'perspective(900px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
+      });
+      c.addEventListener('mouseleave', () => { c.style.transform = ''; });
+    });
+  }
+  const reveals = document.querySelectorAll('section, footer, .card, .bento-card');
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => {
+      es.forEach(en => { if (en.isIntersecting) en.target.classList.add('l4-in'); });
+    }, { threshold: 0.08 });
+    reveals.forEach((el, i) => {
+      if (i < 2) return;
+      el.classList.add('l4-reveal');
+      io.observe(el);
+    });
+  }
+})();
+</script>"""
+
+    out = html
+    if re.search(r"</head>", out, flags=re.IGNORECASE):
+        out = re.sub(r"</head>", fx_style + "\n</head>", out, count=1, flags=re.IGNORECASE)
+    else:
+        out = fx_style + out
+
+    if re.search(r"<body[^>]*>", out, flags=re.IGNORECASE):
+        out = re.sub(r"(<body[^>]*>)", r"\1\n" + fx_body_open, out, count=1, flags=re.IGNORECASE)
+    else:
+        out = fx_body_open + out
+
+    if re.search(r"</body>", out, flags=re.IGNORECASE):
+        out = re.sub(r"</body>", fx_badge + "\n" + fx_script + "\n</body>", out, count=1, flags=re.IGNORECASE)
+    else:
+        out = out + fx_badge + fx_script
+
+    return out
+
+
+def _get_model_candidates(fast: bool = False, prefer_strongest: bool = False) -> list[str]:
+    if prefer_strongest:
+        env_prem = os.getenv("GEMINI_MODELS_PREMIUM", "").strip()
+        if env_prem:
+            prem_models = [m.strip() for m in env_prem.split(",") if m.strip()]
+            if prem_models:
+                return prem_models
+    if fast:
+        env_fast = os.getenv("GEMINI_MODELS_FAST", "").strip()
+        if env_fast:
+            fast_models = [m.strip() for m in env_fast.split(",") if m.strip()]
+            if fast_models:
+                return fast_models
     env_models = os.getenv("GEMINI_MODELS", "").strip()
     if env_models:
         models = [m.strip() for m in env_models.split(",") if m.strip()]
-        if models:
-            return models
-    return ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.8-flash"]
+    else:
+        models = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-3.8-flash"]
+    if prefer_strongest and len(models) > 1:
+        def _rank(m: str) -> int:
+            ml = m.lower()
+            if "neon" in ml or "pro" in ml or "carbon" in ml:
+                return 0
+            if "lite" not in ml:
+                return 1
+            return 2
+        models = sorted(models, key=_rank)
+    return models
 
 
-def _call_gemini_json(api_key: str, contents, system_instruction: str, schema_cls, temperature: float = 0.7):
+def get_ai_runtime_info() -> dict:
+    """Return non-secret AI runtime metadata for /api/health diagnostics."""
+    use_mock = os.getenv("MOCK_AI", "true").lower() == "true"
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
+    has_key = bool(api_key and api_key != "your_api_key_here")
+    return {
+        "mock_ai": bool(use_mock or not has_key),
+        "has_api_key": has_key,
+        "configured_models": _get_model_candidates(fast=False),
+        "premium_models": _get_model_candidates(prefer_strongest=True),
+        "fast_models": _get_model_candidates(fast=True),
+    }
+
+
+def _call_gemini_json(api_key: str, contents, system_instruction: str, schema_cls, temperature: float = 0.7, use_fast_models: bool = False, prefer_strongest: bool = False):
     from google.genai import types
 
     client = _get_genai_client(api_key)
@@ -1075,7 +2197,7 @@ def _call_gemini_json(api_key: str, contents, system_instruction: str, schema_cl
     if isinstance(raw_schema.get("required"), list):
         raw_schema["required"] = [r for r in raw_schema["required"] if r not in ("is_mock", "model_used")]
 
-    model_candidates = _get_model_candidates()
+    model_candidates = _get_model_candidates(fast=use_fast_models, prefer_strongest=prefer_strongest)
     response = None
     used_model = None
 
@@ -1106,7 +2228,9 @@ def _call_gemini_json(api_key: str, contents, system_instruction: str, schema_cl
 
 def _mock_restyle_html(current_html: str, palette: dict) -> RestyleResponse:
     lower_html = current_html.lower()
-    if "nexusai" in lower_html or "saas landing" in lower_html or "enterprise cloud" in lower_html:
+    if "l4 · premium edition" in lower_html or "l4-badge" in lower_html:
+        html = _build_premium_mock_redesign(current_html, palette)
+    elif "nexusai" in lower_html or "saas landing" in lower_html or "enterprise cloud" in lower_html:
         html = generate_landing_redesign(palette)
     elif "navbar" in lower_html:
         html = generate_navbar_redesign(palette)
@@ -1142,7 +2266,7 @@ Theme palette requirements:
 Return a complete, self-contained HTML5 document matching the JSON schema.
 """
         contents = [f"Restyle this HTML document with the '{palette['name']}' theme:\n```html\n{current_html}\n```"]
-        result, model_name = _call_gemini_json(api_key, contents, system_instruction, RestyleResponse, temperature=0.4)
+        result, model_name = _call_gemini_json(api_key, contents, system_instruction, RestyleResponse, temperature=0.4, use_fast_models=True)
         result.redesigned_html = enforce_theme_contrast(result.redesigned_html, palette)
         result.is_mock = False
         result.model_used = model_name
